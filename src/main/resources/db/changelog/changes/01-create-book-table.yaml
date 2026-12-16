@@ -42,8 +42,6 @@ databaseChangeLog:
               - column:
                   name: description
                   type: TEXT
-                  constraints:
-                    nullable: true
 
               - column:
                   name: cover_image

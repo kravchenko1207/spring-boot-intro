@@ -50,10 +50,9 @@ public class BookServiceImpl implements BookService {
 
     @Override
     public void deleteBookById(Long id) {
-        Book book = bookRepository.findById(id)
-                .orElseThrow(() -> new EntityNotFoundException(
-                        "Book with id " + id + " not found"
-                ));
-        bookRepository.delete(book);
+        if (!bookRepository.existsById(id)) {
+            throw new EntityNotFoundException("Book with id " + id + " not found");
+        }
+        bookRepository.deleteById(id);
     }
 }
