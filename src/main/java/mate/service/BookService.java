@@ -12,4 +12,8 @@ public interface BookService {
 
     BookDto createBook(CreateBookRequestDto bookDto);
 
+    BookDto updateBookById(Long id, CreateBookRequestDto bookDto);
+
+    void deleteBookById(Long id);
+
 }
