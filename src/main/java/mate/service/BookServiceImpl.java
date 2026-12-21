@@ -3,11 +3,14 @@ package mate.service;
 import java.util.List;
 import lombok.RequiredArgsConstructor;
 import mate.dto.BookDto;
+import mate.dto.BookSearchParametersDto;
 import mate.dto.CreateBookRequestDto;
 import mate.dto.mapper.BookMapper;
 import mate.exception.EntityNotFoundException;
 import mate.model.Book;
 import mate.repository.BookRepository;
+import mate.specification.book.BookSpecificationBuilder;
+import org.springframework.data.jpa.domain.Specification;
 import org.springframework.stereotype.Service;
 
 @Service
@@ -16,6 +19,7 @@ public class BookServiceImpl implements BookService {
 
     private final BookRepository bookRepository;
     private final BookMapper bookMapper;
+    private final BookSpecificationBuilder bookSpecificationBuilder;
 
     @Override
     public List<BookDto> getAll() {
@@ -28,7 +32,7 @@ public class BookServiceImpl implements BookService {
     public BookDto getBookById(Long id) {
         Book book = bookRepository.findById(id)
                 .orElseThrow(() -> new EntityNotFoundException(
-                        "Book with id" + id + " not found"
+                        "Book with id " + id + " not found"
                 ));
         return bookMapper.toBookDto(book);
     }
@@ -54,5 +58,14 @@ public class BookServiceImpl implements BookService {
             throw new EntityNotFoundException("Book with id " + id + " not found");
         }
         bookRepository.deleteById(id);
+    }
+
+    @Override
+    public List<BookDto> search(BookSearchParametersDto bookSearchParametersDto) {
+        Specification<Book> specification = bookSpecificationBuilder.build(bookSearchParametersDto);
+        List<Book> filteredBooks = bookRepository.findAll(specification);
+        return filteredBooks.stream()
+                .map(bookMapper::toBookDto)
+                .toList();
     }
 }
