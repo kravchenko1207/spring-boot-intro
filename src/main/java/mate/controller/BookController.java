@@ -3,6 +3,7 @@ package mate.controller;
 import java.util.List;
 import lombok.RequiredArgsConstructor;
 import mate.dto.BookDto;
+import mate.dto.BookSearchParametersDto;
 import mate.dto.CreateBookRequestDto;
 import mate.service.BookService;
 import org.springframework.http.HttpStatus;
@@ -30,6 +31,11 @@ public class BookController {
     @GetMapping("/{id}")
     public BookDto getBookById(@PathVariable Long id) {
         return bookService.getBookById(id);
+    }
+
+    @GetMapping("/search")
+    public List<BookDto> searchBooks(BookSearchParametersDto searchParameters) {
+        return bookService.search(searchParameters);
     }
 
     @PostMapping
