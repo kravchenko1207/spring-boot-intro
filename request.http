@@ -1,0 +1,45 @@
+### GET request to example server
+GET https://examples.http-client.intellij.net/get
+    ?generated-in=IntelliJ IDEA
+
+###
+
+### GET all books
+GET http://localhost:8080/api/books
+Accept: application/json
+
+### Create a book
+POST http://localhost:8080/api/books
+Content-Type: application/json
+
+{
+  "title": "Effective Java",
+  "author": "Joshua Bloch",
+  "isbn": "938-123829",
+  "price": 39.99,
+  "description": "Java programming best practices",
+  "coverImage": "https://example.com/cover.jpg"
+}
+
+### Update a book
+PUT http://localhost:8080/api/books/1
+Content-Type: application/json
+
+{
+  "title": "Effective Java - Updated",
+  "author": "Joshua Bloch",
+  "isbn": "978-123829",
+  "price": 49.99,
+  "description": "Updated Java programming guide",
+  "coverImage": "https://example.com/update-cover.jpg"
+}
+
+### Get updated book
+GET http://localhost:8080/api/books/1
+Content-Type: application/json
+
+### Delete a book
+DELETE http://localhost:8080/api/books/1
+
+### Get deleted book
+GET http://localhost:8080/api/books/1

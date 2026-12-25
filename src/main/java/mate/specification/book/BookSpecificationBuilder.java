@@ -10,6 +10,9 @@ import org.springframework.stereotype.Component;
 @Component
 @RequiredArgsConstructor
 public class BookSpecificationBuilder {
+    private static final String TITLE = "title";
+    private static final String AUTHOR = "author";
+    private static final String ISBN = "isbn";
     private final BookSpecificationProviderManager bookSpecificationProviderManager;
 
     public Specification<Book> build(BookSearchParametersDto bookSearchParametersDto) {
@@ -18,7 +21,7 @@ public class BookSpecificationBuilder {
 
         if (bookSearchParametersDto.title() != null && !bookSearchParametersDto.title().isBlank()) {
             SpecificationProvider<Book> titleProvider = bookSpecificationProviderManager
-                    .getSpecificationProvider("title");
+                    .getSpecificationProvider(TITLE);
 
             Specification<Book> titleSpecification = titleProvider
                     .getSpecification(bookSearchParametersDto.title());
@@ -29,7 +32,7 @@ public class BookSpecificationBuilder {
         if (bookSearchParametersDto.author() != null && !bookSearchParametersDto.author()
                 .isBlank()) {
             SpecificationProvider<Book> authorProvider = bookSpecificationProviderManager
-                    .getSpecificationProvider("author");
+                    .getSpecificationProvider(AUTHOR);
 
             Specification<Book> authorSpecification = authorProvider
                     .getSpecification(bookSearchParametersDto.author());
@@ -39,7 +42,7 @@ public class BookSpecificationBuilder {
 
         if (bookSearchParametersDto.isbn() != null && !bookSearchParametersDto.isbn().isBlank()) {
             SpecificationProvider<Book> isbnProvider = bookSpecificationProviderManager
-                    .getSpecificationProvider("isbn");
+                    .getSpecificationProvider(ISBN);
 
             Specification<Book> isbnSpecification = isbnProvider
                     .getSpecification(bookSearchParametersDto.isbn());
