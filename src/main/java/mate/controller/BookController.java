@@ -1,8 +1,10 @@
 package mate.controller;
 
+import jakarta.validation.Valid;
 import java.util.List;
 import lombok.RequiredArgsConstructor;
 import mate.dto.BookDto;
+import mate.dto.BookSearchParametersDto;
 import mate.dto.CreateBookRequestDto;
 import mate.service.BookService;
 import org.springframework.http.HttpStatus;
@@ -32,15 +34,20 @@ public class BookController {
         return bookService.getBookById(id);
     }
 
+    @GetMapping("/search")
+    public List<BookDto> searchBooks(BookSearchParametersDto searchParameters) {
+        return bookService.search(searchParameters);
+    }
+
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    public BookDto createBook(@RequestBody CreateBookRequestDto bookDto) {
+    public BookDto createBook(@RequestBody @Valid CreateBookRequestDto bookDto) {
         return bookService.createBook(bookDto);
     }
 
     @PutMapping("/{id}")
     public BookDto updateBookById(
-            @PathVariable Long id, @RequestBody CreateBookRequestDto bookDto) {
+            @PathVariable Long id, @RequestBody @Valid CreateBookRequestDto bookDto) {
         return bookService.updateBookById(id, bookDto);
     }
 
